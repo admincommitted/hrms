@@ -1,0 +1,145 @@
+/* ── Attendance page — modern HR-app style ──────────────────────────────────
+   Segmented view switcher, one-line toolbar, rounded grid card, soft pills.
+   Theme tokens come from layouts/shell.css. */
+.att { display: flex; flex-direction: column; gap: 16px; }
+
+/* View switcher: segmented control */
+.att-tabs { display: inline-flex; gap: 4px; padding: 4px; width: fit-content; max-width: 100%; overflow-x: auto; background: #fff; border: 1px solid var(--fl-line); border-radius: 12px; box-shadow: var(--fl-shadow2); }
+.hr-shell .att-tab {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+  border: 0; border-radius: 9px; background: transparent; box-shadow: none;
+  color: var(--fl-mute); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.hr-shell .att-tab svg { color: var(--fl-subtle); }
+.hr-shell .att-tab:hover { color: var(--fl-ink); background: #f9fafb; }
+.hr-shell .att-tab.is-active { color: #fff; font-weight: 500; background: var(--fl-brand); box-shadow: 0 2px 8px rgba(37,99,235, .3); }
+.hr-shell .att-tab.is-active svg { color: #fff; }
+.att-tab:focus-visible { outline: 2px solid var(--fl-brand); outline-offset: 2px; }
+
+/* Toolbar */
+.att-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.att-datenav { display: inline-flex; align-items: center; height: 40px; border: 1px solid #d0d5dd; border-radius: var(--r-ctl); background: #fff; box-shadow: var(--fl-shadow2); }
+.hr-shell .att-datenav button { width: 38px; height: 38px; border: 0; background: transparent; color: var(--fl-ink2); display: grid; place-items: center; cursor: pointer; box-shadow: none; border-radius: var(--r-ctl); }
+.hr-shell .att-datenav button:hover { background: #f9fafb; color: var(--fl-brand); }
+.att-datenav span { min-width: 140px; padding: 0 6px; text-align: center; font-size: 14px; font-weight: 500; color: var(--fl-ink); }
+.att-search {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; min-width: 240px; box-sizing: border-box;
+  border: 1px solid #d0d5dd; border-radius: var(--r-ctl); background: #fff; color: var(--fl-mute); box-shadow: var(--fl-shadow2);
+}
+.att-search:focus-within { border-color: #93c5fd; box-shadow: 0 0 0 4px rgba(37,99,235, .12); }
+.hr-shell .hr-page-body .att-search input { flex: 1; min-width: 0; height: 100%; border: 0 !important; box-shadow: none !important; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--fl-ink); }
+.hr-shell .hr-page-body .att-select { height: 40px; padding: 0 32px 0 12px; font: inherit; font-size: 14px; color: var(--fl-ink); cursor: pointer; }
+.hr-shell .att-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; margin-left: auto;
+  border: 1px solid #d0d5dd; border-radius: var(--r-ctl); background: #fff; color: var(--fl-ink2); box-shadow: var(--fl-shadow2);
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.hr-shell .att-btn svg { color: var(--fl-mute); }
+.hr-shell .att-btn:hover { background: #f9fafb; }
+.hr-shell .att-btn.primary { margin-left: 0; background: var(--fl-brand); border-color: var(--fl-brand); color: #fff; }
+.hr-shell .att-btn.primary:hover { background: var(--fl-brand-hover); }
+.hr-shell .att-btn.subtle { margin-left: 0; background: transparent; border-color: transparent; box-shadow: none; font-weight: 500; }
+
+/* Selection bar */
+.att-bulk {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  border: 1px solid var(--fl-brand-line); border-radius: 12px; background: var(--fl-brand-bg);
+  font-size: 14px; color: var(--fl-ink);
+}
+.att-bulk > span { margin-right: auto; }
+
+/* Shift + legend line */
+.att-legend { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; font-size: 13px; color: var(--fl-mute); }
+.att-shift { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--fl-line); }
+.att-shift svg { color: var(--fl-brand); }
+.att-shift b { color: var(--fl-ink); font-weight: 500; }
+.att-keys { display: inline-flex; gap: 14px; flex-wrap: wrap; }
+.att-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.att-key i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.att-key b { color: var(--fl-ink); font-weight: 500; }
+
+/* Grid card */
+.att-card { background: #fff; border: 1px solid var(--fl-line); border-radius: var(--r-card); overflow: hidden; box-shadow: var(--fl-shadow2); }
+.att-card table { border-collapse: separate; border-spacing: 0; }
+.hr-shell .hr-page-body .att-card th { background: #f9fafb !important; color: var(--fl-mute) !important; font-size: 12px !important; }
+.hr-shell .hr-page-body .att-card td { border-color: var(--fl-line2) !important; }
+.hr-shell .hr-page-body .att-card tbody tr:hover > td { background-color: #fcfcfd; }
+
+/* Daily view punch cells: plain times, colour only for late */
+.att-punch { display: inline-flex; align-items: baseline; gap: 6px; font-size: 14px; }
+.att-punch b { font-weight: 500; color: var(--fl-ink); }
+.att-punch b.late { color: #b54708; }
+.att-punch small { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--fl-warn-bg); color: #b54708; font-weight: 500; }
+.att-none { color: var(--fl-subtle); }
+.hr-shell .att-link { padding: 0; border: 0; background: none; box-shadow: none; color: var(--fl-brand); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.hr-shell .att-link:hover { text-decoration: underline; }
+
+/* Status pills inside the grid: soft rounded pills */
+.hr-shell .att-card [style*="border-radius: 50px"], .hr-shell .att-card [style*="border-radius: 100px"], .hr-shell .att-card [style*="border-radius: 20px"] { border-radius: 999px !important; }
+
+.hr-shell .hr-page-body .att-search input::placeholder { font-style: normal !important; font-weight: 400 !important; color: var(--fl-subtle); }
+.hr-shell .hr-page-body .att-search input { font-weight: 400 !important; }
+
+/* ── One type scale for every attendance view ──────────────────────────────
+   13px  employee name, key values      12px  table data, headers, sub-lines
+   11px  the smallest marks inside a day cell (ABS, WO, worked hours)
+   The older view files set many sizes inline (8px–16px); these rules map
+   them onto the scale above so all four views read the same. */
+.hr-shell .att-card { font-size: 12px; }
+.hr-shell .att-card th { font-size: 12px !important; font-weight: 500 !important; }
+
+.hr-shell .att-card [style*="font-size: 8px"],
+.hr-shell .att-card [style*="font-size: 9px"]  { font-size: 11px !important; }
+.hr-shell .att-card [style*="font-size: 10px"],
+.hr-shell .att-card [style*="font-size: 11px"] { font-size: 12px !important; }
+.hr-shell .att-card [style*="font-size: 13px"],
+.hr-shell .att-card [style*="font-size: 14px"],
+.hr-shell .att-card [style*="font-size: 15px"],
+.hr-shell .att-card [style*="font-size: 16px"],
+.hr-shell .att-card [style*="font-size: 18px"] { font-size: 13px !important; }
+.hr-shell .att-card .att-punch,
+.hr-shell .att-card .att-link { font-size: 13px; }
+.hr-shell .att-card .att-punch small { font-size: 12px; }
+
+/* Employee cell: identical in every view */
+.hr-shell .att-card .att-name { font-size: 13px !important; font-weight: 500 !important; color: var(--fl-ink) !important; line-height: 1.3; }
+.hr-shell .att-card .att-sub { font-size: 12px !important; font-weight: 400 !important; color: var(--fl-mute) !important; line-height: 1.35; }
+.hr-shell .att-card .att-chip { font-size: 11px !important; font-weight: 500 !important; padding: 0 8px !important; line-height: 18px; border-radius: 999px !important; border: 0 !important; }
+
+/* Cells without their own size inherit 11px from the old table markup */
+.hr-shell .att-card td { font-size: 12px !important; }
+
+/* Keep grid text on one line (hours like "9h 30m" and "EMP-1001 · Operations" were wrapping); the grid scrolls sideways instead */
+.hr-shell .att-card td, .hr-shell .att-card td * { white-space: nowrap; }
+
+/* ── Tabs + today's counts on one line; shift pill sits in the toolbar ───── */
+.att-top { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.att-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.att-stat { display: inline-flex; align-items: baseline; gap: 6px; height: 34px; padding: 0 12px; box-sizing: border-box; align-items: center;
+  background: #fff; border: 1px solid var(--fl-line); border-radius: 999px; font-size: 13px; color: var(--fl-ink2); white-space: nowrap; }
+.att-stat b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.att-stat.blue b { color: #2e6fd9; } .att-stat.green b { color: #039855; } .att-stat.red b { color: #d92d20; }
+.att-stat.amber b { color: #dc6803; } .att-stat.violet b { color: #6941c6; }
+.att-toolbar .att-shift { margin-left: auto; height: 40px; }
+.att-toolbar .att-shift + .att-btn { margin-left: 0; }
+.att-legend { justify-content: flex-start; }
+
+/* ── Same first three columns in every view (LeadCells.jsx) ──────────────── */
+.hr-shell .att-card .att-lead { position: sticky; z-index: 2; background: #fff; box-sizing: border-box; vertical-align: middle; border-bottom: 1px solid var(--fl-line2) !important; }
+.hr-shell .att-card th.att-lead { z-index: 4; background: #f9fafb !important; text-align: left; padding: 10px 12px !important; }
+.hr-shell .att-card .att-lead-chk { left: 0; width: 44px; min-width: 44px; max-width: 44px; padding: 0 !important; text-align: center !important; }
+.hr-shell .att-card .att-lead-num { left: 44px; width: 44px; min-width: 44px; max-width: 44px; padding: 0 !important; text-align: center !important; color: var(--fl-subtle); }
+.hr-shell .att-card .att-lead-emp { left: 88px; width: 290px; min-width: 290px; max-width: 290px; padding: 10px 14px !important; border-right: 1px solid var(--fl-line) !important; }
+.hr-shell .att-card th.att-lead-chk, .hr-shell .att-card th.att-lead-num { text-align: center !important; padding: 10px 0 !important; }
+.hr-shell .att-card .att-lead input[type="checkbox"] { width: 15px; height: 15px; margin: 0; cursor: pointer; accent-color: var(--fl-brand); }
+.att-who { display: flex; align-items: center; gap: 12px; height: 58px; }
+.att-who-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hr-shell .att-card .att-who .att-name { display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; }
+.att-warn { color: #d92d20; font-size: 12px; }
+.att-tags { display: flex; gap: 4px; margin-top: 2px; }
+.hr-shell .att-card .att-chip.day { background: var(--fl-brand-bg); color: var(--fl-brand) !important; }
+.hr-shell .att-card .att-chip.night { background: #f4f3ff; color: #5925dc !important; }
+.hr-shell .att-card .att-chip.late { background: #fff7ed; color: #c2410c !important; }
+.hr-shell .att-card .att-chip.late.bad { background: #fef3f2; color: #b42318 !important; }
+.hr-shell .att-card table { border-spacing: 0 !important; }
+

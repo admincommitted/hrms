@@ -1,0 +1,56 @@
+/* ── Attendance › Shift roster ───────────────────────────────────────────── */
+.ro { display: flex; flex-direction: column; gap: 10px; }
+.ro-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ro-palette { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: #eef0f3; }
+.hr-shell .ro-palette button {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; box-shadow: none; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 500; color: var(--fl-mute);
+}
+.hr-shell .ro-palette button:hover { color: var(--fl-ink); }
+.hr-shell .ro-palette button.is-on { background: #fff; color: var(--fl-ink); box-shadow: 0 1px 2px rgba(16, 24, 40, .1); }
+.ro-palette i, .ro-menu i, .ro-cov i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+.ro-off-dot { background: repeating-linear-gradient(45deg, #d0d5dd 0 2px, #f2f4f7 2px 4px); }
+.ro-hint { padding: 7px 12px; border-radius: 10px; background: var(--fl-brand-bg); color: var(--fl-brand); font-size: 12.5px; }
+.ro-hint b { font-weight: 600; }
+.ro-card { overflow: hidden; }
+.ro-wrap { overflow: auto; max-height: calc(100vh - 300px); }
+.ro-table { width: 100%; border-collapse: separate !important; border-spacing: 0; }
+.hr-shell .hr-page-body .ro-table th { position: sticky; top: 0; z-index: 2; padding: 8px 6px !important; text-align: center; background: #f9fafb !important; }
+.ro-table th span { display: block; font-size: 11.5px; color: var(--fl-mute); }
+.ro-table th b { display: block; font-size: 15px; font-weight: 600; color: var(--fl-ink); }
+.hr-shell .hr-page-body .ro-table th.is-today { background: var(--fl-brand-bg) !important; }
+.ro-table th.is-today b { color: var(--fl-brand); }
+.ro-table th.is-sun span, .ro-table th.is-sun b { color: var(--fl-subtle); }
+.hr-shell .hr-page-body .ro-table .ro-who { position: sticky; left: 0; z-index: 1; min-width: 220px; text-align: left; background: #fff; padding: 6px 12px !important; border-right: 1px solid var(--fl-line2); }
+.hr-shell .hr-page-body .ro-table thead .ro-who { z-index: 3; background: #f9fafb !important; vertical-align: bottom; }
+.hr-shell .hr-page-body .ro-table td { padding: 3px !important; border-bottom: 1px solid var(--fl-line2) !important; }
+.ro-cell { position: relative; min-width: 104px; }
+.hr-shell .ro-chip {
+  --c: #98a2b3; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  width: 100%; height: 40px; padding: 0 8px; border: 0; border-left: 3px solid var(--c); border-radius: 8px; box-shadow: none; cursor: pointer; text-align: left;
+  background: color-mix(in srgb, var(--c) 12%, #fff); font: inherit; transition: transform .08s, box-shadow .12s;
+}
+.ro-chip b { font-size: 12.5px; font-weight: 600; color: var(--fl-ink); line-height: 1.1; }
+.ro-chip small { font-size: 11px; color: var(--fl-mute); }
+.hr-shell .ro-chip.usual { background: #fcfcfd; border-left-color: color-mix(in srgb, var(--c) 45%, #fff); }
+.ro-chip.usual b { font-weight: 500; color: var(--fl-ink2); }
+.hr-shell .ro-chip.off { align-items: center; border-left-color: #d0d5dd; background: repeating-linear-gradient(45deg, #f9fafb 0 6px, #f2f4f7 6px 12px); color: var(--fl-mute); font-size: 12px; font-weight: 500; }
+.hr-shell .ro-chip.draft { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #fdb022; }
+.hr-shell .ro-chip:hover { transform: translateY(-1px); box-shadow: var(--fl-shadow4); }
+.ro-warn { position: absolute; top: 4px; right: 5px; color: #dc6803; }
+.ro-menu { position: absolute; z-index: 20; top: 44px; left: 50%; transform: translateX(-50%); min-width: 190px; padding: 4px; background: #fff; border: 1px solid var(--fl-line); border-radius: 12px; box-shadow: var(--fl-shadow16); }
+.hr-shell .ro-menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px; border: 0; border-radius: 8px; background: none; box-shadow: none; font: inherit; font-size: 12.5px; color: var(--fl-ink); text-align: left; cursor: pointer; }
+.hr-shell .ro-menu button:hover { background: var(--fl-brand-bg); }
+.ro-menu small { margin-left: auto; color: var(--fl-mute); font-size: 11.5px; }
+.ro-menu hr { border: 0; border-top: 1px solid var(--fl-line2); margin: 4px 0; }
+.hr-shell .hr-page-body .ro-table tfoot td { position: sticky; bottom: 0; background: #f9fafb; border-top: 1px solid var(--fl-line) !important; }
+.ro-cov { text-align: center; }
+.ro-cov span { display: inline-flex; align-items: center; gap: 3px; margin: 1px 4px; font-size: 12px; font-weight: 600; color: var(--fl-ink2); }
+.ro-cov span.muted { font-weight: 400; color: var(--fl-mute); }
+.ro-save { position: sticky; bottom: 8px; z-index: 5; align-self: center; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; border-radius: 14px; background: var(--fl-ink); color: #fff; box-shadow: var(--fl-shadow16); font-size: 13px; }
+.ro-save b { font-weight: 600; }
+.hr-shell .ro-save .att-btn.subtle { color: #e4e7ec; background: transparent; border-color: transparent; }
+.ro-foot { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--fl-mute); }
+.ro-foot svg { color: #dc6803; }
+.ro-table { table-layout: fixed; min-width: 980px; }
+.hr-shell .hr-page-body .ro-table .ro-who { width: 230px; }
