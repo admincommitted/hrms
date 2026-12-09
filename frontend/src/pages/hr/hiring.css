@@ -1,0 +1,8 @@
+.hi-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.su-pop .hi-quick button { height: 30px; padding: 0 12px; border: 1px solid var(--fl-line); border-radius: 999px; background: #fff; font: inherit; font-size: 12.5px; color: var(--fl-ink2); cursor: pointer; }
+.su-pop .hi-quick button:hover { border-color: var(--fl-brand-line); }
+.su-pop .hi-quick button.is-on { border-color: var(--fl-brand); background: var(--fl-brand-bg); color: var(--fl-brand); }
+
+.hi-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--fl-ink2); text-decoration: none; }
+a.hi-link:hover { color: var(--fl-brand); }
+.su-pop .pf-sec h3 { display: flex; align-items: center; gap: 8px; }

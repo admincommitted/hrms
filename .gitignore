@@ -10,7 +10,7 @@ node_modules/
 dist/
 dist-ssr/
 build/
-hrms-backend/public/
+backend/public/
 
 # Runtime files, uploads, logs & demo data
 logs/
@@ -20,8 +20,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-hrms-backend/uploads/
-hrms-backend/demo/data/
+backend/uploads/
+backend/demo/data/
 
 # Caches & test coverage
 .vite/

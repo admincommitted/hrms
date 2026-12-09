@@ -1,0 +1,7 @@
+/* ── HR dashboard: the animations its tw: classes name (tw:[animation:hd-sk_…] etc.) ─────────────────────────── */
+/* loading shimmer of the placeholders */
+@keyframes hd-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+/* request window (side panel) */
+@keyframes hdRwIn { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* Customize panel (components/DashboardCustomizer.jsx) */
+@keyframes dc-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }

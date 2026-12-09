@@ -1,0 +1,79 @@
+/* ============================================================================================================
+   Tailwind v4 + shadcn/ui for HRMS (same set-up as EagleView).
+   - No Tailwind reset (preflight): index.css / shell.css keep their global rules, so nothing moves.
+   - Prefix "tw:" (tw:flex, tw:bg-brand ...): old class names (flex, hidden, primary, sm ...) get no Tailwind style.
+   - "important": a component's classes win over the old global element rules (input, button, table ...), the same
+     way the old .hr-shell .su-btn / .su-field rules did.
+   - Colours, radii and shadows are the HRMS tokens of layouts/shell.css (--fl-*, --ac-*, --r-*), so a change there
+     still re-themes everything.
+   ============================================================================================================ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+@import "tw-animate-css";
+
+/* the tw: classes scan the app's own files */
+@source "../";
+
+@theme inline {
+  /* brand */
+  --color-brand: var(--fl-brand);
+  --color-brand-hover: var(--fl-brand-hover);
+  --color-brand-pressed: var(--fl-brand-pressed);
+  --color-brand-bg: var(--fl-brand-bg);
+  --color-brand-line: var(--fl-brand-line);
+
+  /* text and lines */
+  --color-ink: var(--fl-ink);
+  --color-ink2: var(--fl-ink2);
+  --color-mute: var(--fl-mute);
+  --color-subtle: var(--fl-subtle);
+  --color-line: var(--fl-line);
+  --color-line2: var(--fl-line2);
+  --color-canvas: var(--fl-canvas);
+  --color-hover: var(--fl-hover);
+  --color-selected: var(--fl-selected);
+  --color-control-line: #d0d5dd;          /* border of buttons and boxes */
+  --color-focus-line: #93c5fd;            /* border of a focused box */
+
+  /* states */
+  --color-good: var(--fl-good);
+  --color-good-bg: var(--fl-good-bg);
+  --color-warn: var(--fl-warn);
+  --color-warn-bg: var(--fl-warn-bg);
+  --color-bad: var(--fl-bad);
+  --color-bad-bg: var(--fl-bad-bg);
+  --color-bad-ink: #b42318;               /* error text on bad-bg */
+  --color-bad-line: #fda29b;
+
+  /* accents (icon tiles, chips) */
+  --color-ac-blue: var(--ac-blue);
+  --color-ac-blue-bg: var(--ac-blue-bg);
+  --color-ac-green: var(--ac-green);
+  --color-ac-green-bg: var(--ac-green-bg);
+  --color-ac-orange: var(--ac-orange);
+  --color-ac-orange-bg: var(--ac-orange-bg);
+  --color-ac-pink: var(--ac-pink);
+  --color-ac-pink-bg: var(--ac-pink-bg);
+  --color-ac-teal: var(--ac-teal);
+  --color-ac-teal-bg: var(--ac-teal-bg);
+
+  /* shapes */
+  --radius-ctl: var(--r-ctl, 10px);
+  --radius-card: var(--r-card, 16px);
+  --shadow-fl2: var(--fl-shadow2);
+  --shadow-fl4: var(--fl-shadow4);
+  --shadow-fl16: var(--fl-shadow16);
+  --shadow-focus: 0 0 0 4px rgba(37, 99, 235, .12);
+
+  /* the panel / dialog / loading animations of the old suite.css */
+  --animate-su-in: su-in .24s cubic-bezier(.16, 1, .3, 1);
+  --animate-su-pop: su-pop .18s ease;
+  --animate-su-fade: su-fade .18s ease;
+  --animate-su-skel: su-skel 1.2s infinite;
+}
+
+@keyframes su-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes su-pop { from { transform: scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes su-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes su-skel { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }

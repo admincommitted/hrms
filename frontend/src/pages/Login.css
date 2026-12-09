@@ -1,0 +1,7 @@
+/* HRMS login — the animations of the attendance register (the rest of the look is in Login.jsx, as tw: classes) */
+@keyframes hl-punch {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.6); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes hl-spin { to { transform: rotate(360deg); } }

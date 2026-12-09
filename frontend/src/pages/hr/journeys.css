@@ -1,0 +1,5 @@
+.jr-sub { display: block; font-size: 12px; color: var(--fl-mute); line-height: 1.35; }
+.jr-sub.bad { color: var(--fl-bad); }
+
+.su-pop .jr-tpl-add { align-self: flex-start; color: var(--fl-brand); }
+

@@ -4,11 +4,11 @@ REM  HRMS DEMO MODE - no database needed (development only)
 REM  Login: any username, password demo123. Nothing is saved.
 REM  Close the normal HRMS backend window first (port 5100).
 REM ============================================================
-cd /d "%~dp0hrms-backend"
+cd /d "%~dp0backend"
 if not exist node_modules (echo Installing hrms-backend packages... & call npm install)
 start "HRMS Backend DEMO :5100" cmd /k "npm run dev:demo"
 
-cd /d "%~dp0hrms-frontend"
+cd /d "%~dp0frontend"
 if not exist node_modules (echo Installing hrms-frontend packages... & call npm install)
 netstat -ano | findstr ":5174 " | findstr LISTENING >nul || start "HRMS UI :5174" cmd /k "npm run dev"
 
